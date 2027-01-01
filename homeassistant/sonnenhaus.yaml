@@ -22,6 +22,11 @@ utility_meter:
     unique_id: sonnenhaus_pv_monat
     source: sensor.stp_10000tl_20_total_yield
     cycle: monthly
+    # Der Wechselrichter ist oft kurz „nicht verfügbar“. Mit der Voreinstellung (true) geht der Ertrag aus jeder Lücke
+    # verloren (Nov./Dez. 2026: zusammen 87 kWh). false = Differenz zum letzten gültigen Zählerstand.
+    # In Home Assistant seit 01.01.2027 als Helfer angelegt (sensor.sonnenhaus_pv_monat); der Zähler aus dem dort noch
+    # alten Paket heißt seitdem sensor.sonnenhaus_pv_monat_alt und wird nicht mehr gesendet.
+    periodically_resetting: false
   sonnenhaus_bezug_monat:
     name: Sonnenhaus Bezug Monat
     unique_id: sonnenhaus_bezug_monat
